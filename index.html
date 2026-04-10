@@ -84,34 +84,75 @@
                     </div>
                 </div>
 
-                <div class="meal-plan">
-                    <h3>今日食谱建议</h3>
-                    <div class="meal-card" id="breakfast">
-                        <div class="meal-icon"><i class="ri-cup-line"></i></div>
-                        <div class="meal-content">
-                            <h4>早餐 (Breakfast)</h4>
-                            <p class="meal-desc">加载中...</p>
-                            <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
-                        </div>
-                        <button class="btn-change" data-type="breakfast" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
+                <!-- 查看模式切换 -->
+                <div class="view-mode-tabs">
+                    <button class="view-tab active" data-mode="daily">
+                        <i class="ri-calendar-line"></i> 单日计划
+                    </button>
+                    <button class="view-tab" data-mode="weekly">
+                        <i class="ri-calendar-2-line"></i> 一周计划
+                    </button>
+                    <button class="view-tab" data-mode="favorites">
+                        <i class="ri-heart-3-line"></i> 我的收藏
+                    </button>
+                </div>
+
+                <!-- 单日计划视图 -->
+                <div id="daily-view" class="view-content active">
+                    <div class="daily-header">
+                        <button id="prev-day" class="btn-nav"><i class="ri-arrow-left-s-line"></i></button>
+                        <span class="current-day-label" id="current-day-label">今日食谱</span>
+                        <button id="next-day" class="btn-nav"><i class="ri-arrow-right-s-line"></i></button>
                     </div>
-                    <div class="meal-card" id="lunch">
-                        <div class="meal-icon"><i class="ri-restaurant-line"></i></div>
-                        <div class="meal-content">
-                            <h4>午餐 (Lunch)</h4>
-                            <p class="meal-desc">加载中...</p>
-                            <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                    <div class="meal-plan" id="daily-meal-plan">
+                        <div class="meal-card" data-meal-type="breakfast" data-day="0">
+                            <div class="meal-icon"><i class="ri-cup-line"></i></div>
+                            <div class="meal-content">
+                                <h4>早餐 (Breakfast)</h4>
+                                <p class="meal-desc">加载中...</p>
+                                <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                            </div>
+                            <button class="btn-favorite" title="收藏"><i class="ri-heart-line"></i></button>
+                            <button class="btn-change" data-type="breakfast" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
                         </div>
-                        <button class="btn-change" data-type="lunch" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
+                        <div class="meal-card" data-meal-type="lunch" data-day="0">
+                            <div class="meal-icon"><i class="ri-restaurant-line"></i></div>
+                            <div class="meal-content">
+                                <h4>午餐 (Lunch)</h4>
+                                <p class="meal-desc">加载中...</p>
+                                <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                            </div>
+                            <button class="btn-favorite" title="收藏"><i class="ri-heart-line"></i></button>
+                            <button class="btn-change" data-type="lunch" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
+                        </div>
+                        <div class="meal-card" data-meal-type="dinner" data-day="0">
+                            <div class="meal-icon"><i class="ri-moon-line"></i></div>
+                            <div class="meal-content">
+                                <h4>晚餐 (Dinner)</h4>
+                                <p class="meal-desc">加载中...</p>
+                                <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                            </div>
+                            <button class="btn-favorite" title="收藏"><i class="ri-heart-line"></i></button>
+                            <button class="btn-change" data-type="dinner" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
+                        </div>
                     </div>
-                    <div class="meal-card" id="dinner">
-                        <div class="meal-icon"><i class="ri-moon-line"></i></div>
-                        <div class="meal-content">
-                            <h4>晚餐 (Dinner)</h4>
-                            <p class="meal-desc">加载中...</p>
-                            <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                </div>
+
+                <!-- 一周计划视图 -->
+                <div id="weekly-view" class="view-content">
+                    <div class="weekly-plan" id="weekly-meal-plan">
+                        <!-- 动态生成7天计划 -->
+                    </div>
+                </div>
+
+                <!-- 收藏视图 -->
+                <div id="favorites-view" class="view-content">
+                    <div class="favorites-container" id="favorites-list">
+                        <div class="empty-state">
+                            <i class="ri-heart-3-line"></i>
+                            <p>暂无收藏的餐食</p>
+                            <span>点击单日计划中的爱心图标收藏喜欢的餐食</span>
                         </div>
-                        <button class="btn-change" data-type="dinner" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
                     </div>
                 </div>
             </section>
