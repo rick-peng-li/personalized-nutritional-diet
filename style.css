@@ -30,7 +30,7 @@ body {
 
 .container {
     width: 100%;
-    max-width: 600px;
+    max-width: 800px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -229,7 +229,7 @@ input[type="number"]:focus {
 .stats-container {
     display: flex;
     gap: 15px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .stat-box {
@@ -274,6 +274,92 @@ input[type="number"]:focus {
     color: #666;
 }
 
+/* View Mode Tabs */
+.view-mode-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    background: #f5f5f5;
+    padding: 6px;
+    border-radius: 12px;
+}
+
+.view-tab {
+    flex: 1;
+    padding: 10px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.view-tab:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.view-tab.active {
+    background: white;
+    color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* View Content */
+.view-content {
+    display: none;
+}
+
+.view-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Daily View Header */
+.daily-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding: 0 5px;
+}
+
+.btn-nav {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: #f5f5f5;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+.btn-nav:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.current-day-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
 /* Meal Plan */
 .meal-plan h3 {
     margin-bottom: 15px;
@@ -284,7 +370,7 @@ input[type="number"]:focus {
 .meal-card {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
     padding: 15px;
     background: #fff;
     border: 1px solid #eee;
@@ -296,6 +382,11 @@ input[type="number"]:focus {
 .meal-card:hover {
     border-color: var(--primary-color);
     transform: translateX(5px);
+}
+
+.meal-card.favorite {
+    border-color: #e91e63;
+    background: linear-gradient(135deg, #fff 0%, #fff5f7 100%);
 }
 
 .meal-icon {
@@ -313,6 +404,7 @@ input[type="number"]:focus {
 
 .meal-content {
     flex: 1;
+    min-width: 0;
 }
 
 .meal-content h4 {
@@ -324,12 +416,40 @@ input[type="number"]:focus {
     font-size: 0.9rem;
     color: var(--text-light);
     margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .meal-cal {
     font-size: 0.8rem;
     color: var(--accent-color);
     font-weight: 600;
+}
+
+.btn-favorite {
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 1.3rem;
+    padding: 8px;
+    border-radius: 50%;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.btn-favorite:hover {
+    background-color: #fce4ec;
+    color: #e91e63;
+}
+
+.btn-favorite.active {
+    color: #e91e63;
+}
+
+.btn-favorite.active i {
+    font-weight: 700;
 }
 
 .btn-change {
@@ -341,11 +461,199 @@ input[type="number"]:focus {
     padding: 8px;
     border-radius: 50%;
     transition: var(--transition);
+    flex-shrink: 0;
 }
 
 .btn-change:hover {
     background-color: #f0f0f0;
     color: var(--primary-color);
+}
+
+/* Weekly Plan */
+.weekly-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.weekly-day {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    border: 1px solid #eee;
+}
+
+.weekly-day.current {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 100%);
+}
+
+.weekly-day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.weekly-day-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.weekly-day-total {
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.weekly-meals {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.weekly-meal-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.weekly-meal-item i {
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+.weekly-meal-item .meal-type {
+    font-weight: 600;
+    color: var(--text-light);
+    min-width: 50px;
+}
+
+.weekly-meal-item .meal-name {
+    flex: 1;
+    color: var(--text-color);
+}
+
+.weekly-meal-item .meal-cal {
+    font-size: 0.8rem;
+    color: var(--accent-color);
+}
+
+/* Favorites View */
+.favorites-container {
+    min-height: 200px;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    color: #ddd;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.empty-state span {
+    font-size: 0.9rem;
+}
+
+.favorite-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    transition: var(--transition);
+}
+
+.favorite-item:hover {
+    border-color: #e91e63;
+    box-shadow: 0 4px 12px rgba(233, 30, 99, 0.1);
+}
+
+.favorite-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e91e63;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.favorite-content {
+    flex: 1;
+}
+
+.favorite-content h4 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+    color: var(--text-color);
+}
+
+.favorite-content p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.favorite-cal {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* Weekly favorite button */
+.btn-favorite-weekly {
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 1.3rem;
+    padding: 8px;
+    border-radius: 50%;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.btn-favorite-weekly:hover {
+    background-color: #fce4ec;
+    color: #e91e63;
+}
+
+.btn-favorite-weekly.active {
+    color: #e91e63;
+}
+
+.btn-favorite-weekly.active i {
+    font-weight: 700;
 }
 
 /* Modal */
@@ -553,6 +861,36 @@ footer {
 }
 
 /* Responsive */
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+    }
+    
+    .view-mode-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .view-tab {
+        font-size: 0.85rem;
+        padding: 8px 10px;
+    }
+    
+    .weekly-day {
+        padding: 12px;
+    }
+    
+    .weekly-meal-item {
+        flex-wrap: wrap;
+    }
+    
+    .weekly-meal-item .meal-name {
+        width: 100%;
+        order: 3;
+        margin-top: 5px;
+        padding-left: 26px;
+    }
+}
+
 @media (max-width: 480px) {
     .radio-group {
         grid-template-columns: 1fr;
@@ -560,6 +898,19 @@ footer {
     
     .stats-container {
         flex-direction: column;
+    }
+    
+    .meal-card {
+        flex-wrap: wrap;
+    }
+    
+    .meal-content {
+        width: calc(100% - 70px);
+    }
+    
+    .btn-favorite,
+    .btn-change {
+        margin-left: auto;
     }
     
     .modal-content {
