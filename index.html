@@ -82,36 +82,61 @@
                         <span class="stat-value" id="calories-value">--</span>
                         <span class="stat-unit">kcal</span>
                     </div>
+                    <div class="stat-box">
+                        <button id="favorites-btn" class="btn-favorite-nav">
+                            <i class="ri-heart-line"></i>
+                            <span>我的收藏</span>
+                            <span class="badge" id="favorites-count">0</span>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="meal-plan">
-                    <h3>今日食谱建议</h3>
-                    <div class="meal-card" id="breakfast">
-                        <div class="meal-icon"><i class="ri-cup-line"></i></div>
-                        <div class="meal-content">
-                            <h4>早餐 (Breakfast)</h4>
-                            <p class="meal-desc">加载中...</p>
-                            <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                <div class="tabs-container">
+                    <button class="tab-btn active" data-view="single">单日计划</button>
+                    <button class="tab-btn" data-view="weekly">一周计划</button>
+                </div>
+
+                <div id="single-day-view" class="view-container active">
+                    <div class="meal-plan">
+                        <h3>今日食谱建议</h3>
+                        <div class="meal-card" id="breakfast">
+                            <div class="meal-icon"><i class="ri-cup-line"></i></div>
+                            <div class="meal-content">
+                                <h4>早餐 (Breakfast)</h4>
+                                <p class="meal-desc">加载中...</p>
+                                <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                            </div>
+                            <button class="btn-favorite" data-type="breakfast" title="收藏食谱"><i class="ri-heart-line"></i></button>
+                            <button class="btn-change" data-type="breakfast" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
                         </div>
-                        <button class="btn-change" data-type="breakfast" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
+                        <div class="meal-card" id="lunch">
+                            <div class="meal-icon"><i class="ri-restaurant-line"></i></div>
+                            <div class="meal-content">
+                                <h4>午餐 (Lunch)</h4>
+                                <p class="meal-desc">加载中...</p>
+                                <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                            </div>
+                            <button class="btn-favorite" data-type="lunch" title="收藏食谱"><i class="ri-heart-line"></i></button>
+                            <button class="btn-change" data-type="lunch" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
+                        </div>
+                        <div class="meal-card" id="dinner">
+                            <div class="meal-icon"><i class="ri-moon-line"></i></div>
+                            <div class="meal-content">
+                                <h4>晚餐 (Dinner)</h4>
+                                <p class="meal-desc">加载中...</p>
+                                <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                            </div>
+                            <button class="btn-favorite" data-type="dinner" title="收藏食谱"><i class="ri-heart-line"></i></button>
+                            <button class="btn-change" data-type="dinner" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
+                        </div>
                     </div>
-                    <div class="meal-card" id="lunch">
-                        <div class="meal-icon"><i class="ri-restaurant-line"></i></div>
-                        <div class="meal-content">
-                            <h4>午餐 (Lunch)</h4>
-                            <p class="meal-desc">加载中...</p>
-                            <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                </div>
+
+                <div id="weekly-view" class="view-container hidden">
+                    <div class="weekly-plan">
+                        <h3>本周膳食计划</h3>
+                        <div class="weekly-container" id="weekly-container">
                         </div>
-                        <button class="btn-change" data-type="lunch" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
-                    </div>
-                    <div class="meal-card" id="dinner">
-                        <div class="meal-icon"><i class="ri-moon-line"></i></div>
-                        <div class="meal-content">
-                            <h4>晚餐 (Dinner)</h4>
-                            <p class="meal-desc">加载中...</p>
-                            <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
-                        </div>
-                        <button class="btn-change" data-type="dinner" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
                     </div>
                 </div>
             </section>
@@ -128,6 +153,27 @@
                 <div class="modal-body">
                     <ul id="meal-list" class="meal-list">
                         <!-- Items will be injected here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Favorites Modal -->
+        <div id="favorites-modal" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="ri-heart-fill"></i> 我的收藏</h3>
+                    <button class="btn-close" id="favorites-modal-close"><i class="ri-close-line"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div id="favorites-empty" class="favorites-empty">
+                        <i class="ri-heart-line"></i>
+                        <p>还没有收藏的食谱</p>
+                        <span>点击餐食卡片上的爱心图标添加收藏</span>
+                    </div>
+                    <ul id="favorites-list" class="meal-list">
+                        <!-- Favorite items will be injected here -->
                     </ul>
                 </div>
             </div>
