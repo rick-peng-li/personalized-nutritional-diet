@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>营养膳食选择系统</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 Remix Icon -->
+    <link href="https://unpkg.com/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="ri-leaf-line"></i>
+                <h1>NutriSelect</h1>
+            </div>
+            <p>您的个性化营养膳食助手</p>
+        </header>
+
+        <main>
+            <!-- 步骤 1: 输入信息 -->
+            <section id="input-section" class="card active">
+                <div class="card-header">
+                    <h2><i class="ri-user-heart-line"></i> 身体数据</h2>
+                    <p>让我们了解您的基本情况</p>
+                </div>
+                <form id="info-form">
+                    <div class="form-group">
+                        <label for="height">身高 (cm)</label>
+                        <input type="number" id="height" required placeholder="例如: 175" min="50" max="300">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">体重 (kg)</label>
+                        <input type="number" id="weight" required placeholder="例如: 65" min="20" max="300">
+                    </div>
+                    <div class="form-group">
+                        <label>目标</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="goal" value="lose" required>
+                                <span class="radio-content">
+                                    <i class="ri-fire-line"></i>
+                                    <span>减脂</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="goal" value="maintain">
+                                <span class="radio-content">
+                                    <i class="ri-scales-line"></i>
+                                    <span>维持</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="goal" value="gain">
+                                <span class="radio-content">
+                                    <i class="ri-boxing-line"></i>
+                                    <span>增肌</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">生成方案 <i class="ri-arrow-right-line"></i></button>
+                </form>
+            </section>
+
+            <!-- 步骤 2: 结果展示 -->
+            <section id="result-section" class="card hidden">
+                <div class="card-header">
+                    <h2><i class="ri-file-list-3-line"></i> 您的专属方案</h2>
+                    <button id="reset-btn" class="btn-text"><i class="ri-refresh-line"></i> 重新计算</button>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <span class="stat-label">BMI 指数</span>
+                        <span class="stat-value" id="bmi-value">--</span>
+                        <span class="stat-tag" id="bmi-status">正常</span>
+                    </div>
+                    <div class="stat-box highlight">
+                        <span class="stat-label">每日推荐摄入</span>
+                        <span class="stat-value" id="calories-value">--</span>
+                        <span class="stat-unit">kcal</span>
+                    </div>
+                </div>
+
+                <div class="meal-plan">
+                    <h3>今日食谱建议</h3>
+                    <div class="meal-card" id="breakfast">
+                        <div class="meal-icon"><i class="ri-cup-line"></i></div>
+                        <div class="meal-content">
+                            <h4>早餐 (Breakfast)</h4>
+                            <p class="meal-desc">加载中...</p>
+                            <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                        </div>
+                        <button class="btn-change" data-type="breakfast" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
+                    </div>
+                    <div class="meal-card" id="lunch">
+                        <div class="meal-icon"><i class="ri-restaurant-line"></i></div>
+                        <div class="meal-content">
+                            <h4>午餐 (Lunch)</h4>
+                            <p class="meal-desc">加载中...</p>
+                            <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                        </div>
+                        <button class="btn-change" data-type="lunch" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
+                    </div>
+                    <div class="meal-card" id="dinner">
+                        <div class="meal-icon"><i class="ri-moon-line"></i></div>
+                        <div class="meal-content">
+                            <h4>晚餐 (Dinner)</h4>
+                            <p class="meal-desc">加载中...</p>
+                            <span class="meal-cal">约 <span class="cal-val">0</span> kcal</span>
+                        </div>
+                        <button class="btn-change" data-type="dinner" title="更换食谱"><i class="ri-arrow-left-right-line"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Selection Modal -->
+        <div id="meal-modal" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">选择食谱</h3>
+                    <button class="btn-close" id="modal-close"><i class="ri-close-line"></i></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="meal-list" class="meal-list">
+                        <!-- Items will be injected here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 NutriSelect. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
